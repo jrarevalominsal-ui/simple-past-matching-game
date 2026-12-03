@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verb Matching Pairs — Two-Column Practice</title>
+  <style>
+    :root {
+      --bg: #f3f6f8;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #0f4c81;
+      --primary-hover: #0c3b66;
+      --accent: #b91c1c;
+      --accent-soft: #fef2f2;
+      --gold: #b45309;
+      --gold-soft: #fffbeb;
+      --success: #15803d;
+      --success-soft: #f0fdf4;
+      --border: #dbe3ec;
+      --shadow: 0 10px 28px rgba(15, 76, 129, 0.08);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      background: linear-gradient(180deg, #e2ecf5 0%, var(--bg) 280px);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 16px 64px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0f4c81 0%, #1e3a5f 65%, #334155 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.5rem, 3.2vw, 2.1rem);
+      line-height: 1.2;
+    }
+
+    .hero p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 0.98rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 1.2rem;
+      color: var(--primary);
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+    }
+
+    input[type="text"]:focus {
+      outline: 2px solid rgba(15, 76, 129, 0.25);
+      border-color: var(--primary);
+    }
+
+    .round-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .round-tab {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .round-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .round-tab.done {
+      border-color: var(--success);
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .round-tab.active.done {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .hud-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .columns-board {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .columns-board {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .col-panel {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .col-header {
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--primary);
+      margin: 0 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .col-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .tile-btn {
+      width: 100%;
+      min-height: 48px;
+      justify-content: center;
+      text-align: center;
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .tile-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #eff6ff;
+      color: var(--primary);
+    }
+
+    .tile-btn.selected {
+      border-color: var(--primary);
+      background: #dbeafe;
+      color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.16);
+    }
+
+    .tile-btn.matched {
+      border-color: #86efac;
+      background: var(--success-soft);
+      color: var(--success);
+      cursor: default;
+    }
+
+    .tile-btn.wrong {
+      border-color: #fca5a5;
+      background: var(--accent-soft);
+      color: var(--accent);
+      animation: shake 0.25s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 16px;
+    }
+
+    button.action-btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+
+    .btn-outline:hover {
+      background: #eff6ff;
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+
+    .scores-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+
+    .score-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .score-value {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .score-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    .receipt-box {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 12px;
+      padding: 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.84rem;
+      white-space: pre-wrap;
+      margin-top: 10px;
+    }
+
+    .alert-warn {
+      background: var(--gold-soft);
+      border: 1px solid #fcd34d;
+      color: #78350f;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      margin-top: 10px;
+    }
+
+    .alert-ok {
+      background: var(--success-soft);
+      border: 1px solid #86efac;
+      color: #14532d;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      margin-top: 10px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-badge">MATCHING PAIRS • TWO-COLUMN PRACTICE</div>
+      <h1>Verb Forms Matching Lab</h1>
+      <p>
+        Select one item from the <strong>left column</strong> and match it with its partner in the <strong>right column</strong>.
+      </p>
+    </header>
+
+    <section class="card">
+      <h2>1. Student Information</h2>
+      <div class="grid-2">
+        <div>
+          <label for="studentName">Full Name (Nombre completo) *</label>
+          <input type="text" id="studentName" placeholder="e.g., Ana María Gómez" />
+        </div>
+        <div>
+          <label for="studentSection">Section / Group (Sección o grupo) *</label>
+          <input type="text" id="studentSection" placeholder="e.g., Basic English - Unit 14" />
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. Matching Rounds (5 Sets)</h2>
+      <div class="round-tabs" id="roundTabs"></div>
+
+      <div class="hud-bar">
+        <span id="roundInstruction">Match each item in the left column with the right column.</span>
+        <span>
+          Matched: <strong id="matchedCounter">0 / 8</strong> &nbsp;|&nbsp;
+          Mistakes: <strong id="mistakesCounter">0</strong> &nbsp;|&nbsp;
+          Time: <strong id="timerDisplay">00:00</strong>
+        </span>
+      </div>
+
+      <div class="columns-board">
+        <div class="col-panel">
+          <div class="col-header" id="leftColHeader">Infinitive (Base)</div>
+          <div class="col-stack" id="leftColumn"></div>
+        </div>
+        <div class="col-panel">
+          <div class="col-header" id="rightColHeader">Simple Past</div>
+          <div class="col-stack" id="rightColumn"></div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="action-btn btn-secondary" id="restartRoundBtn">↻ Restart Round</button>
+        <button type="button" class="action-btn btn-outline" id="nextRoundBtn">Next Round →</button>
+        <button type="button" class="action-btn btn-primary" id="finishAllBtn">📊 Finish &amp; Generate Receipt</button>
+      </div>
+      <div id="roundWarning" class="alert-warn hidden"></div>
+    </section>
+
+    <section class="card hidden" id="resultsSection">
+      <h2>3. Summary &amp; Classroom Receipt</h2>
+      <div class="scores-grid">
+        <div class="score-box">
+          <div class="score-value" id="finalScoreVal">0.0 / 10</div>
+          <div class="score-label">Final Score</div>
+        </div>
+        <div class="score-box">
+          <div class="score-value" id="completedRoundsVal">0 / 5</div>
+          <div class="score-label">Rounds Completed</div>
+        </div>
+        <div class="score-box">
+          <div class="score-value" id="totalMistakesVal">0</div>
+          <div class="score-label">Total Mistakes</div>
+        </div>
+        <div class="score-box">
+          <div class="score-value" id="totalTimeVal">00:00</div>
+          <div class="score-label">Total Time</div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="action-btn btn-primary" id="submitSheetBtn">☁️ Submit Score to Teacher</button>
+        <button type="button" class="action-btn btn-outline" id="copyReceiptBtn">📋 Copy Receipt for Classroom</button>
+      </div>
+      <div id="submitStatus" class="hidden"></div>
+      <div id="receiptBox" class="receipt-box"></div>
+    </section>
+  </div>
+
+  <script>
+    const APPS_SCRIPT_URL = "";
+
+    const ROUNDS = [
+      {
+        title: "Round 1: Irregulars",
+        leftHeader: "Infinitive (Base)",
+        rightHeader: "Simple Past",
+        instruction: "Match each infinitive verb on the left with its Simple Past form on the right.",
+        pairs: [
+          ["go", "went"],
+          ["have", "had"],
+          ["do", "did"],
+          ["come", "came"],
+          ["take", "took"],
+          ["buy", "bought"],
+          ["drive", "drove"],
+          ["see", "saw"]
+        ]
+      },
+      {
+        title: "Round 2: Regulars & Spelling",
+        leftHeader: "Infinitive (Base)",
+        rightHeader: "Simple Past",
+        instruction: "Match each regular verb on the left with its Simple Past form on the right.",
+        pairs: [
+          ["stop", "stopped"],
+          ["shop", "shopped"],
+          ["exercise", "exercised"],
+          ["invite", "invited"],
+          ["stay", "stayed"],
+          ["visit", "visited"],
+          ["watch", "watched"],
+          ["cook", "cooked"]
+        ]
+      },
+      {
+        title: "Round 3: Past Participles I",
+        leftHeader: "Infinitive (Base)",
+        rightHeader: "Past Participle",
+        instruction: "Match each infinitive verb on the left with its Past Participle on the right.",
+        pairs: [
+          ["go", "gone"],
+          ["do", "done"],
+          ["see", "seen"],
+          ["eat", "eaten"],
+          ["take", "taken"],
+          ["drive", "driven"],
+          ["make", "made"],
+          ["buy", "bought"]
+        ]
+      },
+      {
+        title: "Round 4: Past Participles II",
+        leftHeader: "Infinitive (Base)",
+        rightHeader: "Past Participle",
+        instruction: "Match each base verb on the left with its Past Participle on the right.",
+        pairs: [
+          ["write", "written"],
+          ["speak", "spoken"],
+          ["give", "given"],
+          ["know", "known"],
+          ["break", "broken"],
+          ["choose", "chosen"],
+          ["forget", "forgotten"],
+          ["be", "been"]
+        ]
+      },
+      {
+        title: "Round 5: Past → Participle",
+        leftHeader: "Simple Past",
+        rightHeader: "Past Participle",
+        instruction: "Match each Simple Past form on the left with its Past Participle on the right.",
+        pairs: [
+          ["went", "gone"],
+          ["ate", "eaten"],
+          ["saw", "seen"],
+          ["took", "taken"],
+          ["drove", "driven"],
+          ["wrote", "written"],
+          ["spoke", "spoken"],
+          ["did", "done"]
+        ]
+      }
+    ];
+
+    const roundProgress = ROUNDS.map(() => ({
+      completed: false,
+      mistakes: 0,
+      seconds: 0
+    }));
+
+    let currentRoundIndex = 0;
+    let selectedLeft = null;
+    let selectedRight = null;
+    let matchedPairIds = new Set();
+    let leftItems = [];
+    let rightItems = [];
+    let roundSeconds = 0;
+    let timerId = null;
+    let verificationCode = "";
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function speakWord(word) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(word);
+      u.lang = "en-US";
+      u.rate = 0.95;
+      window.speechSynthesis.speak(u);
+    }
+
+    function renderTabs() {
+      const tabsEl = document.getElementById("roundTabs");
+      tabsEl.innerHTML = "";
+      ROUNDS.forEach((r, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className =
+          "round-tab" +
+          (idx === currentRoundIndex ? " active" : "") +
+          (roundProgress[idx].completed ? " done" : "");
+        btn.textContent = `Set ${idx + 1}`;
+        btn.title = r.title;
+        btn.addEventListener("click", () => loadRound(idx));
+        tabsEl.appendChild(btn);
+      });
+    }
+
+    function startTimer() {
+      clearInterval(timerId);
+      timerId = setInterval(() => {
+        if (!roundProgress[currentRoundIndex].completed) {
+          roundSeconds += 1;
+          roundProgress[currentRoundIndex].seconds = roundSeconds;
+          document.getElementById("timerDisplay").textContent = formatTime(roundSeconds);
+        }
+      }, 1000);
+    }
+
+    function loadRound(idx) {
+      currentRoundIndex = idx;
+      selectedLeft = null;
+      selectedRight = null;
+      matchedPairIds = new Set();
+      roundSeconds = roundProgress[idx].seconds || 0;
+
+      const round = ROUNDS[idx];
+      document.getElementById("leftColHeader").textContent = round.leftHeader;
+      document.getElementById("rightColHeader").textContent = round.rightHeader;
+      document.getElementById("roundInstruction").textContent = `${round.title} — ${round.instruction}`;
+      document.getElementById("matchedCounter").textContent = `0 / ${round.pairs.length}`;
+      document.getElementById("mistakesCounter").textContent = String(roundProgress[idx].mistakes);
+      document.getElementById("timerDisplay").textContent = formatTime(roundSeconds);
+      document.getElementById("roundWarning").classList.add("hidden");
+
+      leftItems = shuffle(
+        round.pairs.map(([left], pIdx) => ({ id: `${idx}-l-${pIdx}`, pairId: pIdx, label: left }))
+      );
+      rightItems = shuffle(
+        round.pairs.map(([, right], pIdx) => ({ id: `${idx}-r-${pIdx}`, pairId: pIdx, label: right }))
+      );
+
+      renderColumns();
+      renderTabs();
+      startTimer();
+    }
+
+    function buildColumnTile(item, side) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "tile-btn";
+      btn.textContent = item.label;
+
+      if (matchedPairIds.has(item.pairId)) {
+        btn.classList.add("matched");
+        btn.disabled = true;
+      }
+
+      btn.addEventListener("click", () => handleSelect(item, btn, side));
+      return btn;
+    }
+
+    function renderColumns() {
+      const leftEl = document.getElementById("leftColumn");
+      const rightEl = document.getElementById("rightColumn");
+      leftEl.innerHTML = "";
+      rightEl.innerHTML = "";
+
+      leftItems.forEach((item) => leftEl.appendChild(buildColumnTile(item, "left")));
+      rightItems.forEach((item) => rightEl.appendChild(buildColumnTile(item, "right")));
+    }
+
+    function evaluatePairSelection() {
+      if (!selectedLeft || !selectedRight) return;
+
+      const l = selectedLeft;
+      const r = selectedRight;
+      selectedLeft = null;
+      selectedRight = null;
+      l.btnEl.classList.remove("selected");
+      r.btnEl.classList.remove("selected");
+
+      if (l.item.pairId === r.item.pairId) {
+        matchedPairIds.add(l.item.pairId);
+        l.btnEl.classList.add("matched");
+        l.btnEl.disabled = true;
+        r.btnEl.classList.add("matched");
+        r.btnEl.disabled = true;
+
+        const totalPairs = ROUNDS[currentRoundIndex].pairs.length;
+        document.getElementById("matchedCounter").textContent = `${matchedPairIds.size} / ${totalPairs}`;
+
+        if (matchedPairIds.size === totalPairs) {
+          roundProgress[currentRoundIndex].completed = true;
+          renderTabs();
+        }
+      } else {
+        roundProgress[currentRoundIndex].mistakes += 1;
+        document.getElementById("mistakesCounter").textContent = String(roundProgress[currentRoundIndex].mistakes);
+
+        l.btnEl.classList.add("wrong");
+        r.btnEl.classList.add("wrong");
+        setTimeout(() => {
+          l.btnEl.classList.remove("wrong");
+          r.btnEl.classList.remove("wrong");
+        }, 380);
+      }
+    }
+
+    function handleSelect(item, btnEl, side) {
+      if (matchedPairIds.has(item.pairId)) return;
+      speakWord(item.label);
+
+      if (side === "left") {
+        if (selectedLeft && selectedLeft.item.id === item.id) {
+          btnEl.classList.remove("selected");
+          selectedLeft = null;
+          return;
+        }
+        if (selectedLeft) selectedLeft.btnEl.classList.remove("selected");
+        selectedLeft = { item, btnEl };
+        btnEl.classList.add("selected");
+      } else {
+        if (selectedRight && selectedRight.item.id === item.id) {
+          btnEl.classList.remove("selected");
+          selectedRight = null;
+          return;
+        }
+        if (selectedRight) selectedRight.btnEl.classList.remove("selected");
+        selectedRight = { item, btnEl };
+        btnEl.classList.add("selected");
+      }
+
+      if (selectedLeft && selectedRight) {
+        evaluatePairSelection();
+      }
+    }
+
+    function finishAndGenerateReceipt() {
+      const name = document.getElementById("studentName").value.trim();
+      const section = document.getElementById("studentSection").value.trim();
+      const warn = document.getElementById("roundWarning");
+
+      if (!name || !section) {
+        warn.textContent = "Please enter your Full Name and Section/Group first.";
+        warn.classList.remove("hidden");
+        return;
+      }
+
+      warn.classList.add("hidden");
+
+      const completedCount = roundProgress.filter((r) => r.completed).length;
+      const totalMistakes = roundProgress.reduce((acc, r) => acc + r.mistakes, 0);
+      const totalSec = roundProgress.reduce((acc, r) => acc + r.seconds, 0);
+
+      const completionPoints = (completedCount / ROUNDS.length) * 8.0;
+      const accuracyBonus = Math.max(0, 2.0 - totalMistakes * 0.1);
+      const finalScore = Number(Math.max(1.0, Math.min(10.0, completionPoints + accuracyBonus)).toFixed(1));
+
+      if (!verificationCode) {
+        verificationCode = "MATCH-" + Math.random().toString(36).substring(2, 7).toUpperCase();
+      }
+
+      document.getElementById("finalScoreVal").textContent = `${finalScore.toFixed(1)} / 10`;
+      document.getElementById("completedRoundsVal").textContent = `${completedCount} / ${ROUNDS.length}`;
+      document.getElementById("totalMistakesVal").textContent = String(totalMistakes);
+      document.getElementById("totalTimeVal").textContent = formatTime(totalSec);
+
+      document.getElementById("receiptBox").textContent = [
+        "=== VERB MATCHING PAIRS — RECEIPT ===",
+        `Verification Code: ${verificationCode}`,
+        `Student: ${name} | Section: ${section}`,
+        `Final Score: ${finalScore.toFixed(1)} / 10`,
+        `Rounds Completed: ${completedCount}/${ROUNDS.length} | Mistakes: ${totalMistakes} | Time: ${formatTime(totalSec)}`
+      ].join("\n");
+
+      const resEl = document.getElementById("resultsSection");
+      resEl.classList.remove("hidden");
+      resEl.scrollIntoView({ behavior: "smooth" });
+    }
+
+    async function submitToTeacher() {
+      const statusBox = document.getElementById("submitStatus");
+      statusBox.classList.remove("hidden");
+
+      if (!APPS_SCRIPT_URL) {
+        statusBox.className = "alert-warn";
+        statusBox.textContent = "No Google Apps Script URL configured yet. Use 'Copy Receipt for Classroom' or add APPS_SCRIPT_URL.";
+        return;
+      }
+
+      const name = document.getElementById("studentName").value.trim();
+      const section = document.getElementById("studentSection").value.trim();
+      const completedCount = roundProgress.filter((r) => r.completed).length;
+      const totalMistakes = roundProgress.reduce((acc, r) => acc + r.mistakes, 0);
+      const finalScore = Number(
+        Math.max(1.0, Math.min(10.0, (completedCount / ROUNDS.length) * 8.0 + Math.max(0, 2.0 - totalMistakes * 0.1))).toFixed(1)
+      );
+
+      statusBox.className = "alert-warn";
+      statusBox.textContent = "Sending score to teacher's Google Sheet...";
+
+      try {
+        await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            timestamp: new Date().toISOString(),
+            studentName: name,
+            section,
+            finalScore,
+            grammarScore: Number(((completedCount / ROUNDS.length) * 10).toFixed(1)),
+            fluencyScore: 0,
+            pronunciationScore: 0,
+            totalWords: completedCount * 8,
+            mispronouncedWords: [],
+            verificationCode,
+            transcripts: {
+              completedRounds: `${completedCount}/${ROUNDS.length}`,
+              mistakes: totalMistakes
+            }
+          })
+        });
+        statusBox.className = "alert-ok";
+        statusBox.textContent = `Submitted! Code: ${verificationCode}.`;
+      } catch (err) {
+        statusBox.className = "alert-warn";
+        statusBox.textContent = "Could not send automatically. Copy the receipt and paste it into Google Classroom.";
+      }
+    }
+
+    function copyReceipt() {
+      const text = document.getElementById("receiptBox").textContent;
+      if (!text) return;
+      navigator.clipboard.writeText(text).then(() => {
+        const statusBox = document.getElementById("submitStatus");
+        statusBox.className = "alert-ok";
+        statusBox.classList.remove("hidden");
+        statusBox.textContent = "Receipt copied to clipboard. Paste it into Google Classroom.";
+      });
+    }
+
+    document.getElementById("restartRoundBtn").addEventListener("click", () => {
+      roundProgress[currentRoundIndex] = { completed: false, mistakes: 0, seconds: 0 };
+      loadRound(currentRoundIndex);
+    });
+
+    document.getElementById("nextRoundBtn").addEventListener("click", () => {
+      const next = (currentRoundIndex + 1) % ROUNDS.length;
+      loadRound(next);
+    });
+
+    document.getElementById("finishAllBtn").addEventListener("click", finishAndGenerateReceipt);
+    document.getElementById("submitSheetBtn").addEventListener("click", submitToTeacher);
+    document.getElementById("copyReceiptBtn").addEventListener("click", copyReceipt);
+
+    loadRound(0);
+  </script>
+</body>
+</html>
